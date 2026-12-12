@@ -17,7 +17,7 @@ Achestrator hands the heavy steps of a local agent's task to machines you own, w
 
 The only built-in template today is `file.sha256.v1`. It exercises scheduling and transfer; it is not a compute-heavy workload.
 
-![Managers submit to the coordinator; compute nodes pull work; the coordinator records state and stores artifacts](docs/images/topology.svg)
+![A local agent goes through ache-d mcp, which forwards a step to the coordinator only if a preset matches; managers submit directly; compute nodes pull work and run built-in templates; the coordinator records state in workspace storage](docs/images/topology-en.svg)
 
 ## Build from source
 
