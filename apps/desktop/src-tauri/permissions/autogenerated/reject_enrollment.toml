@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reject-enrollment"
+description = "Enables the reject_enrollment command without any pre-configured scope."
+commands.allow = ["reject_enrollment"]
+
+[[permission]]
+identifier = "deny-reject-enrollment"
+description = "Denies the reject_enrollment command without any pre-configured scope."
+commands.deny = ["reject_enrollment"]

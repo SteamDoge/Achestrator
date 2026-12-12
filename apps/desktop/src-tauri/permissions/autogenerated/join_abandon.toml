@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-join-abandon"
+description = "Enables the join_abandon command without any pre-configured scope."
+commands.allow = ["join_abandon"]
+
+[[permission]]
+identifier = "deny-join-abandon"
+description = "Denies the join_abandon command without any pre-configured scope."
+commands.deny = ["join_abandon"]

@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-enrollments"
+description = "Enables the list_enrollments command without any pre-configured scope."
+commands.allow = ["list_enrollments"]
+
+[[permission]]
+identifier = "deny-list-enrollments"
+description = "Denies the list_enrollments command without any pre-configured scope."
+commands.deny = ["list_enrollments"]

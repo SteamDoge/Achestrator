@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-wait-events"
+description = "Enables the wait_events command without any pre-configured scope."
+commands.allow = ["wait_events"]
+
+[[permission]]
+identifier = "deny-wait-events"
+description = "Denies the wait_events command without any pre-configured scope."
+commands.deny = ["wait_events"]

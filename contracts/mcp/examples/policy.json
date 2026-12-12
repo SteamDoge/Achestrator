@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "remote": "allowed",
+  "workspace_id": "w-3f9c0a1b2c3d4e5f60718293",
+  "input_roots": {
+    "photos": "C:/Users/me/Agent/photos",
+    "datasets": "/home/me/agent/datasets"
+  },
+  "output_root": "C:/Users/me/Agent/results",
+  "targets": {
+    "home-desktop": {
+      "node_id": "d-b45303ecb168177f0d6a9f58",
+      "description": "Desktop in the study, 16 cores"
+    }
+  },
+  "presets": [
+    {
+      "id": "hash-on-desktop",
+      "template": "file.sha256.v1",
+      "target": "home-desktop",
+      "input_roots": ["photos", "datasets"],
+      "max_files": 64,
+      "max_total_bytes": 268435456,
+      "queue_ttl_s": 3600,
+      "run_timeout_s": 120
+    }
+  ]
+}

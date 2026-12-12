@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-list-nodes"
+description = "Enables the list_nodes command without any pre-configured scope."
+commands.allow = ["list_nodes"]
+
+[[permission]]
+identifier = "deny-list-nodes"
+description = "Denies the list_nodes command without any pre-configured scope."
+commands.deny = ["list_nodes"]

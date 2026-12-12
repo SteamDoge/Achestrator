@@ -1,0 +1,46 @@
+[workspace]
+members = ["apps/daemon", "apps/desktop/src-tauri", "crates/domain", "crates/client"]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+rust-version = "1.89"
+
+[workspace.dependencies]
+ache-domain = { path = "crates/domain" }
+ache-client = { path = "crates/client" }
+anyhow = "1"
+thiserror = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+hex = "0.4"
+base64 = "0.22"
+getrandom = "0.4"
+time = { version = "0.3", features = ["formatting", "parsing", "macros"] }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net", "fs", "io-util", "time", "sync", "signal", "process", "io-std"] }
+tokio-util = { version = "0.7", features = ["io"] }
+futures-util = { version = "0.3", default-features = false, features = ["std"] }
+bytes = "1"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+# TLS: rustls 0.23 stable line with the ring provider (aws-lc needs cmake/nasm on Windows).
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "logging", "tls12"] }
+rustls-pki-types = { version = "1", features = ["std"] }
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "logging", "tls12"] }
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "pem", "ring", "x509-parser"] }
+x509-parser = "0.18"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider", "json", "stream"] }
+axum = { version = "0.8", default-features = false, features = ["http1", "json", "query", "tokio"] }
+hyper = { version = "1", features = ["server", "http1"] }
+hyper-util = { version = "0.1", features = ["tokio", "server", "http1", "service"] }
+tower = { version = "0.5", default-features = false, features = ["util"] }
+http-body-util = "0.1"
+rusqlite = { version = "0.43", features = ["bundled"] }
+clap = { version = "4", features = ["derive", "env"] }
+sysinfo = { version = "0.40", default-features = false, features = ["system", "disk", "network"] }
+process-wrap = { version = "11", default-features = false, features = ["tokio1", "job-object", "process-group", "kill-on-drop"] }
+dirs = "6"

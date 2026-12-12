@@ -1,0 +1,65 @@
+# Not yet run on hosted runners (written and checked only on a Windows dev machine).
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  core:
+    name: core (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install "jsonschema>=4.18,<5"
+      - run: cargo fmt --all -- --check
+      # The desktop crate needs WebKitGTK on Linux; it is covered by the desktop job.
+      - run: cargo clippy --workspace --exclude ache-desktop --all-targets --locked -- -D warnings
+      - run: cargo test --workspace --exclude ache-desktop --locked
+      - run: python tests/contracts/check_jobs.py
+      - run: python tests/contracts/check_mcp.py
+      - run: python tests/probes/lease_race.py
+
+  desktop:
+    name: desktop (ubuntu)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/desktop
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/desktop/package-lock.json
+      - name: Install Tauri system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev librsvg2-dev patchelf
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run build
+      - run: cargo clippy -p ache-desktop --all-targets --locked -- -D warnings

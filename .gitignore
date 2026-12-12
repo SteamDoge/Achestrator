@@ -1,0 +1,15 @@
+/target/
+/node_modules/
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+.local/
+.env
+.env.*
+!.env.example
+*.key
+*.p12
+*.sqlite*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,116 @@
+{
+  "contract": "achestrator.mcp.compute.v1",
+  "note": "Tool definitions served verbatim by `ache-d mcp` in tools/list. Versioned separately from HTTP /v1.",
+  "tools": [
+    {
+      "name": "compute_list",
+      "title": "List remote compute options",
+      "description": "Lists the compute targets, templates and presets that the user's local Achestrator policy allows, plus the input roots you may read from and the output root results are written to. Purely local: target status is reported as \"unknown\" because this tool does not probe nodes. Call this first, then compute_plan.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "compute_plan",
+      "title": "Plan a remote compute step",
+      "description": "Checks a proposed remote step against the user's local presets WITHOUT uploading anything or contacting the coordinator. Inputs are absolute paths or \"<root-alias>/<relative path>\" inside an allowed input root. Returns a decision: \"allowed\" (a preset matches; call compute_submit with plan_id), \"needs_confirmation\" (no preset matches; stop and tell the user the reasons, do not retry with other targets), \"denied\" (paths outside allowed roots, links escaping a root, hard limits), or \"local_only\" (remote compute is disabled; do the step locally). A plan_id never grants execution by itself.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "template": {
+            "type": "string",
+            "description": "Trusted template id, e.g. \"file.sha256.v1\" (see compute_list)."
+          },
+          "target": {
+            "type": "string",
+            "description": "Target alias from compute_list. Omit to let the local presets choose."
+          },
+          "inputs": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 256,
+            "items": { "type": "string", "minLength": 1, "maxLength": 4096 },
+            "description": "Files to process. Only explicitly listed regular files are used; directories are not expanded."
+          }
+        },
+        "required": ["template", "inputs"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "compute_submit",
+      "title": "Submit an allowed plan",
+      "description": "Re-checks the plan against the current policy and the current file contents, uploads exactly the planned inputs to the planned target and submits the job. Returns a job_id immediately; the job keeps running if you stop waiting. Retrying with the same plan_id never creates a second job. Only plans whose decision is \"allowed\" can be submitted; there is no argument that approves a plan.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "plan_id": { "type": "string", "pattern": "^p-[0-9a-f]{24}$" }
+        },
+        "required": ["plan_id"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "compute_status",
+      "title": "Get job status",
+      "description": "Returns the current state, per-file progress, waiting reasons (e.g. node_paused:<id>, node_offline:<id>) and failures of a job submitted by this application.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+        },
+        "required": ["job_id"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "compute_wait",
+      "title": "Wait for a job",
+      "description": "Waits up to timeout_ms (default 25000, max 600000) for the job to reach a terminal state. On timeout it returns timed_out=true with the current state; the job is NOT cancelled. Call compute_wait again with the same job_id to keep waiting, then compute_fetch.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" },
+          "timeout_ms": { "type": "integer", "minimum": 0, "maximum": 600000 }
+        },
+        "required": ["job_id"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "compute_fetch",
+      "title": "Download verified results",
+      "description": "Downloads the published results of a finished job into <output_root>/<job_id>/, verifying each file's length and SHA-256, and writes manifest.json. Never overwrites a different existing file. Returns the manifest path and per-file outcome; read the manifest to continue your task.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+        },
+        "required": ["job_id"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": false, "idempotentHint": true, "openWorldHint": true }
+    },
+    {
+      "name": "compute_cancel",
+      "title": "Cancel a job",
+      "description": "Requests cancellation. Safe to repeat. outcome is \"requested\" (running work is being stopped), \"cancelled\", or \"already_finished\" (results, if any, are kept).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "job_id": { "type": "string", "pattern": "^[A-Za-z0-9_-]{1,64}$" }
+        },
+        "required": ["job_id"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": false, "destructiveHint": true, "idempotentHint": true, "openWorldHint": true }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "template": "file.sha256.v1",
+  "inputs": [
+    "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  ],
+  "placement": {
+    "mode": "pool",
+    "nodes": [
+      "desk-a",
+      "server-b"
+    ]
+  },
+  "queue_ttl_s": 3600,
+  "run_timeout_s": 120
+}
